@@ -13,20 +13,23 @@ a6 = reference.read_text()
 
 assert "(references/amber-noir.md)" in entry
 assert "when selected, before planning" in entry
-assert "bypass the A1–A5 contract below" in entry
-assert "apply only to A1–A5, not to A6 or any B style" in entry
+assert "bypass the A1–A5 direction reference while following the shared A workflow" in entry
+boundaries = (skill / "references/mode-execution-boundaries.md").read_text()
+assert "applies only to A1–A5" in boundaries
+assert "A6–A9 retain their dedicated style references" in boundaries
+assert "The unified A workflow applies to A1–A9" in boundaries
+assert "the selected B-style reference" in boundaries
 assert "(amber-noir.md)" in guide
-welcome = guide.split("### 欢迎使用火柴人视频 Skill\n", 1)[1].split(
-    "### Adapt instead of replaying the README", 1
-)[0]
+picker = (skill / "references/style-selection.md").read_text()
+welcome = picker.split("## Engine introductions", 1)[1].split("## A · Model Engine", 1)[0]
 assert "Renoise" not in welcome and "Veo 3.1 Fast" not in welcome
 
 for text in (
     "Explain only after selection",
     "Google Flow · Veo 3.1 Fast · 720p · up to 8 seconds per clip",
     "historical test provenance",
-    "Route 1 · Flow browser (recommended)",
-    "Route 2 · Renoise MCP (explicit choice)",
+    "Generation platform · Flow browser (recommended)",
+    "Alternative platform · Renoise MCP (explicit choice)",
     "not permission to submit a generation",
     "not a proven mouth-stability fix",
     "independent Gemini Puck narration",
@@ -37,7 +40,9 @@ for text in (
     "login-only Flow project URL is not a usable public media reference",
     "MCP installation alone is not proof",
     "do not split mechanically by word count",
-    "at least four clips", "at least eight",
+    "Plan narrative acts separately from generated clips",
+    "Verify the selected model’s currently supported durations",
+    "not a fixed six-scene or three-clip recipe",
     "Do not repaint, mask, replace the mouth",
     "Do not promise that every Codex/Claude environment has browser control",
     "No upload/publication follows automatically",
@@ -62,7 +67,10 @@ for fixture in ("night-library", "coastal-station"):
     checker.validate_plan(skill, skill / ("tests/fixtures/a6-" + fixture + ".plan.json"))
 for readme in root.glob("README*.md"):
     assert "Route 2 · Renoise MCP (explicit choice)" not in readme.read_text()
-    assert "utm_source=crazykaomei-aini-202610" not in readme.read_text()
+    # The owner-approved API Partners row may use this referral URL; it must not
+    # become a mandatory A6 production route.
+    a6_section = readme.read_text().split('<a id="a6"></a>', 1)[1].split('<a id="b-styles"></a>', 1)[0]
+    assert "utm_source=crazykaomei-aini-202610" not in a6_section
 
 finishing = (skill / "references/a6-finishing.md").read_text()
 for text in ("Gemini TTS · Puck", "curious, exploratory", "ALL CAPS",

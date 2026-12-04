@@ -15,7 +15,7 @@ assert source.index('<a id="b2"></a>') < source.index(start) < source.index('<a 
 assert "[Publishing Kit](#thumbnail-publishing-kit)" not in source
 assert "[FAQ](#faq) · [Roadmap](#road-to-10000-stars--creator-ecosystem)" in source
 assert '**Your video is only as good as the click.**' in kit
-assert 'both **Director and Autopilot Mode**' in kit
+assert 'both **Model Engine and Code Engine**' in kit
 assert '*All thumbnail concepts are designed around proven YouTube packaging psychology:' in kit
 assert '### What the kit delivers:' in kit
 assert re.findall(r'^- \*\*([^*]+)\*\*:', kit, re.M) == [
@@ -76,8 +76,8 @@ for image_path in image_paths:
 
 roadmap_labels = {
     'en': 'Roadmap', 'zh-CN': '路线图', 'ja': 'ロードマップ', 'ko': '로드맵',
-    'fr': 'Feuille de route', 'pt-BR': 'Roteiro de evolução',
-    'tr': 'Yol haritası', 'id': 'Peta jalan',
+    'fr': 'Roadmap', 'pt-BR': 'Roadmap',
+    'tr': 'Yol Haritası', 'id': 'Roadmap',
 }
 for locale, roadmap in roadmap_labels.items():
     filename = f'README.{locale}.md'
@@ -100,14 +100,14 @@ for locale, roadmap in roadmap_labels.items():
     assert all(token in prompt[0] for token in ('16:9', '1', '5', 'YouTube')), filename
     assert all(token in localized for token in ('YouTube Studio', 'SEO', 'Content-ID', 'TikTok')), filename
     nav = next(line for line in text.splitlines() if '](#quick-start)' in line and '](#faq)' in line)
-    targets = re.findall(r'\]\((#[^)]+)\)', nav)
-    assert targets == ['#quick-start', '#a-styles', '#b-styles', '#faq', '#road-to-10000-stars--creator-ecosystem'], (filename, targets)
-    assert nav.endswith(f'[{roadmap}](#road-to-10000-stars--creator-ecosystem)'), filename
+    targets = re.findall(r'\]\(([^)]+)\)', nav)
+    assert targets == ['#quick-start', 'https://x.com/AveryRunsAI/status/2124444676937621723', '#faq', '#road-to-10000-stars--creator-ecosystem', '#community'], (filename, targets)
+    assert f'[{roadmap}](#road-to-10000-stars--creator-ecosystem)' in nav and nav.endswith('](#community)'), filename
     if locale != 'en':
         assert 'Your video is only as good as the click.' not in localized, filename
         assert '### What the kit delivers:' not in localized, filename
         assert 'A simple question and one clear symbol.' not in localized, filename
-    print(f'{filename}: localized kit, six shared images, five deliverables, trigger and FAQ → Roadmap navigation passed.')
+    print(f'{filename}: localized kit, six shared images, five deliverables, trigger and FAQ → Roadmap → Community navigation passed.')
 
 # Shared routing must be included in the same installed Skill, not a new mode.
 skill = root / 'skills/directing-stickman-videos'
