@@ -271,7 +271,12 @@ def validate(d,base,production=False):
 
 def prompts(d,base):
     from b8_drawing_jobs import build_jobs
-    return build_jobs(d,base,ANCHOR)
+    return build_jobs(d,base,project_anchor(d))
+
+def project_anchor(d):
+    """Use the project's own drawing_family.anchor (e.g. a stick-figure cast); fall back to the Midas default."""
+    anchor=d.get('drawing_family',{}).get('anchor')
+    return anchor.strip() if isinstance(anchor,str) and anchor.strip() else ANCHOR
 
 def make_boards(p,d,stage):
     p=pathlib.Path(p).resolve()
