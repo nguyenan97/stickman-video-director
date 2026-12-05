@@ -26,3 +26,6 @@
 *.ttf binary
 *.otf binary
 *.woff2 binary
+
+# Upstream license evidence is kept byte-exact (catalog.json pins its SHA-256, some originals use CRLF)
+skills/directing-stickman-videos/assets/b-audio-library/evidence/**/original-license-*.txt -text
